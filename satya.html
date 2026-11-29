@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="km" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ប្រាសាទអង្គរវត្ត - អច្ឆរិយវត្ថុនៃអាណាចក្រខ្មែរ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Khmer Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Kantumruy+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Moul&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'moul': ['Moul', 'serif'],
+                        'kantumruy': ['"Kantumruy Pro"', 'sans-serif'],
+                        'battambang': ['Battambang', 'cursive'],
+                    },
+                    colors: {
+                        khmer: {
+                            gold: '#D4AF37',
+                            amber: '#B45309',
+                            dark: '#1C1611',
+                            brown: '#2D2218',
+                            sandstone: '#F5EFE6',
+                            stone: '#E5DCCB',
+                            accent: '#8C3B2B'
+                        }
+                    },
+                    backgroundImage: {
+                        'khmer-pattern': "radial-gradient(#D4AF37 1px, transparent 1px)",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1C1611;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B45309;
+        }
+        
+        /* Subtle Khmer Border Decoration */
+        .khmer-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .khmer-divider::before,
+        .khmer-divider::after {
+            content: "";
+            height: 2px;
+            width: 60px;
+            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+        }
+
+        /* Line height adjustments for Khmer script */
+        body {
+            line-height: 1.8;
+        }
+        h1, h2, h3, .font-moul {
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body class="bg-khmer-sandstone text-khmer-dark font-kantumruy antialiased selection:bg-khmer-gold selection:text-khmer-dark">
+
+    <!-- 1. របារម៉ឺនុយ (Navigation Bar) -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-khmer-dark/95 backdrop-blur-md border-b border-khmer-gold/30 text-khmer-sandstone">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-khmer-amber to-khmer-gold flex items-center justify-center text-khmer-dark shadow-lg group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-gopuram text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-moul text-lg sm:text-xl text-khmer-gold tracking-wide block">អង្គរវត្ត</span>
+                        <span class="text-xs text-khmer-stone/80 block -mt-1">មរតកពិភពលោក</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-sm font-medium hover:text-khmer-gold transition-colors py-2">ទំព័រដើម</a>
+                    <a href="#history" class="text-sm font-medium hover:text-khmer-gold transition-colors py-2">ប្រវត្តិសាស្ត្រ</a>
+                    <a href="#architecture" class="text-sm font-medium hover:text-khmer-gold transition-colors py-2">ស្ថាបត្យកម្ម</a>
+                    <a href="#gallery" class="text-sm font-medium hover:text-khmer-gold transition-colors py-2">វិចិត្រសាលរូបភាព</a>
+                    <a href="#guide" class="px-4 py-2 rounded-full bg-gradient-to-r from-khmer-amber to-khmer-gold text-khmer-dark font-semibold text-sm hover:shadow-lg hover:shadow-khmer-gold/30 transition-all transform hover:-translate-y-0.5">
+                        ព័ត៌មានទេសចរណ៍
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" aria-label="បើកម៉ឺនុយ" class="p-3 rounded-lg text-khmer-gold hover:bg-khmer-brown focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-khmer-brown border-b border-khmer-gold/30 px-4 pt-2 pb-6 space-y-2 shadow-2xl">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium hover:bg-khmer-dark hover:text-khmer-gold transition-colors">ទំព័រដើម</a>
+            <a href="#history" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium hover:bg-khmer-dark hover:text-khmer-gold transition-colors">ប្រវត្តិសាស្ត្រ</a>
+            <a href="#architecture" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium hover:bg-khmer-dark hover:text-khmer-gold transition-colors">ស្ថាបត្យកម្ម</a>
+            <a href="#gallery" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium hover:bg-khmer-dark hover:text-khmer-gold transition-colors">វិចិត្រសាលរូបភាព</a>
+            <a href="#guide" class="mobile-link block px-4 py-3 mt-2 text-center rounded-lg bg-khmer-gold text-khmer-dark font-bold text-base">ព័ត៌មានទេសចរណ៍</a>
+        </div>
+    </nav>
+
+    <!-- 2. ផ្នែកបង្ហាញដំបូង (Hero Section) -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Background Image with Fallback -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1540611025311-01df3cef54b5?auto=format&fit=crop&w=1920&q=85" 
+                 onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/2D2218/D4AF37?text=ប្រាសាទអង្គរវត្ត';"
+                 alt="ប្រាសាទអង្គរវត្តនាពេលថ្ងៃរះ" 
+                 class="w-full h-full object-cover object-center scale-105 animate-[pulse_20s_ease-in-out_infinite]">
+            <!-- Dark & Golden Gradient Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-b from-khmer-dark/80 via-khmer-dark/60 to-khmer-dark"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-khmer-sandstone py-16">
+            <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-khmer-dark/70 border border-khmer-gold/50 text-khmer-gold text-xs sm:text-sm mb-6 backdrop-blur-sm">
+                <i class="fa-solid fa-crown"></i>
+                <span>សម្បត្តិបេតិកភណ្ឌពិភពលោក • ខេត្តសៀមរាប ប្រទេសកម្ពុជា</span>
+            </div>
+            
+            <h1 class="font-moul text-3xl sm:text-5xl md:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-khmer-gold to-amber-400 drop-shadow-lg mb-6">
+                ប្រាសាទអង្គរវត្ត
+            </h1>
+            
+            <p class="font-battambang text-lg sm:text-xl md:text-2xl text-khmer-sandstone/90 max-w-3xl mx-auto mb-10 leading-relaxed">
+                និមិត្តរូបនៃដួងព្រលឹងជាតិខ្មែរ សំណង់សាសនាដ៏ធំជាងគេបំផុតលើពិភពលោក និងជាស្នាដៃស្ថាបត្យកម្មដ៏អស្ចារ្យដែលបន្សល់ទុកពីអាណាចក្រខ្មែរនាសតវត្សរ៍ទី១២។
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#history" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-khmer-amber to-khmer-gold text-khmer-dark font-bold text-base sm:text-lg shadow-xl shadow-khmer-gold/20 hover:shadow-khmer-gold/40 transform hover:-translate-y-1 transition-all flex items-center justify-center gap-2">
+                    <span>ស្វែងយល់បន្ថែម</span>
+                    <i class="fa-solid fa-arrow-down"></i>
+                </a>
+                <a href="#gallery" class="w-full sm:w-auto px-8 py-4 rounded-full bg-khmer-dark/60 hover:bg-khmer-dark border border-khmer-gold/60 text-khmer-gold font-semibold text-base sm:text-lg backdrop-blur-sm transition-all flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-images"></i>
+                    <span>ទស្សនារូបភាព</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Bottom Decorative Wave/Divider -->
+        <div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-khmer-sandstone to-transparent"></div>
+    </section>
+
+    <!-- 3. ប្រវត្តិសង្ខេប (History Section) -->
+    <section id="history" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <span class="text-khmer-amber font-semibold tracking-wider text-sm uppercase">ដើមកំណើត និងប្រវត្តិសាស្ត្រ</span>
+            <h2 class="font-moul text-2xl sm:text-4xl text-khmer-brown mt-2 mb-4">ប្រវត្តិសង្ខេបនៃប្រាសាទអង្គរវត្ត</h2>
+            <div class="khmer-divider text-khmer-gold"><i class="fa-solid fa-dharmachakra"></i></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Left Image Card -->
+            <div class="lg:col-span-5 relative group">
+                <div class="absolute -inset-3 bg-gradient-to-tr from-khmer-gold to-khmer-amber rounded-2xl opacity-30 group-hover:opacity-50 blur transition-opacity"></div>
+                <div class="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-khmer-gold/40 bg-khmer-brown">
+                    <img src="https://images.unsplash.com/photo-1565060169194-19fabf63012c?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/800x900/2D2218/D4AF37?text=ព្រះបាទសូរ្យវរ្ម័នទី២';"
+                         alt="ប្រាសាទអង្គរវត្តបុរាណ" 
+                         class="w-full h-[400px] sm:h-[480px] object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="p-5 bg-khmer-dark text-khmer-sandstone border-t border-khmer-gold/30">
+                        <p class="text-sm text-khmer-gold font-semibold"><i class="fa-solid fa-landmark mr-2"></i>ឈ្មោះដើម៖ «បរមវិស្ណុលោក»</p>
+                        <p class="text-xs text-khmer-stone/80 mt-1">កសាងឡើងក្នុងរជ្ជកាលព្រះបាទសូរ្យវរ្ម័នទី២ (គ.ស. ១១១៣ - ១១៥០)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Timeline & Content -->
+            <div class="lg:col-span-7 space-y-6">
+                <p class="text-base sm:text-lg text-khmer-dark/90 leading-relaxed">
+                    <strong class="text-khmer-amber font-bold">ប្រាសាទអង្គរវត្ត</strong> មានទីតាំងស្ថិតនៅភាគខាងជើងនៃក្រុងសៀមរាប ប្រទេសកម្ពុជា។ ប្រាសាទនេះត្រូវបានកសាងឡើងនៅដើមសតវត្សរ៍ទី១២ ដោយ <strong class="text-khmer-brown">ព្រះបាទសូរ្យវរ្ម័នទី២</strong> ដើម្បីឧទ្ទិសថ្វាយចំពោះព្រះវិស្ណុក្នុងព្រហ្មញ្ញសាសនា និងជារាជធានី រួមទាំងជាទីបញ្ចុះព្រះបរមសពរបស់ព្រះអង្គផងដែរ។
+                </p>
+
+                <!-- Timeline Cards -->
+                <div class="space-y-4 pt-2">
+                    <!-- Item 1 -->
+                    <div class="p-5 rounded-xl bg-white/80 border-l-4 border-khmer-gold shadow-sm hover:shadow-md transition-shadow">
+                        <div class="flex items-center justify-between mb-1">
+                            <h3 class="font-bold text-lg text-khmer-brown">សតវត្សរ៍ទី១២៖ ការស្ថាបនាដ៏មហិមា</h3>
+                            <span class="px-3 py-1 rounded-full bg-khmer-gold/20 text-khmer-amber text-xs font-bold">គ.ស. ១១១៣–១១៥០</span>
+                        </div>
+                        <p class="text-sm sm:text-base text-khmer-dark/80">
+                            ប្រើប្រាស់ថ្មភក់រាប់លានតោនដឹកជញ្ជូនពីភ្នំគូលែន ដោយមានការចូលរួមពីជាងចម្លាក់ និងពលកររាប់សែននាក់ បង្កើតបានជាសំណង់ដែលបែរមុខទៅទិសខាងលិច ខុសពីប្រាសាទដទៃ។
+                        </p>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="p-5 rounded-xl bg-white/80 border-l-4 border-khmer-amber shadow-sm hover:shadow-md transition-shadow">
+                        <div class="flex items-center justify-between mb-1">
+                            <h3 class="font-bold text-lg text-khmer-brown">ការផ្លាស់ប្តូរមកព្រះពុទ្ធសាសនា</h3>
+                            <span class="px-3 py-1 rounded-full bg-khmer-amber/20 text-khmer-amber text-xs font-bold">ចុងសតវត្សរ៍ទី១២</span>
+                        </div>
+                        <p class="text-sm sm:text-base text-khmer-dark/80">
+                            ក្រោយមក ប្រាសាទអង្គរវត្តត្រូវបានប្រែក្លាយបន្តិចម្តងៗទៅជាទីសក្ការៈបូជានៃព្រះពុទ្ធសាសនាថេរវាទ ហើយនៅតែជាមជ្ឈមណ្ឌលសាសនាដ៏សំខាន់រហូតមកដល់បច្ចុប្បន្ន។
+                        </p>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="p-5 rounded-xl bg-white/80 border-l-4 border-khmer-accent shadow-sm hover:shadow-md transition-shadow">
+                        <div class="flex items-center justify-between mb-1">
+                            <h3 class="font-bold text-lg text-khmer-brown">សម្បត្តិបេតិកភណ្ឌពិភពលោក UNESCO</h3>
+                            <span class="px-3 py-1 rounded-full bg-khmer-accent/20 text-khmer-accent text-xs font-bold">១៤ ធ្នូ ១៩៩២</span>
+                        </div>
+                        <p class="text-sm sm:text-base text-khmer-dark/80">
+                            ឧទ្យានបុរាណវិទ្យាអង្គរ ត្រូវបានចុះក្នុងបញ្ជីបេតិកភណ្ឌពិភពលោករបស់អង្គការយូណេស្កូ និងបានក្លាយជាមោទនភាពដ៏ខ្ពង់ខ្ពស់បំផុត ដែលមានរូបភាពស្ថិតនៅលើទង់ជាតិកម្ពុជា។
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ស្ថាបត្យកម្ម និងចម្លាក់ (Architecture & Art) -->
+    <section id="architecture" class="py-20 sm:py-28 bg-khmer-dark text-khmer-sandstone relative overflow-hidden">
+        <!-- Subtle Pattern Background -->
+        <div class="absolute inset-0 bg-khmer-pattern opacity-10"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-khmer-gold font-semibold tracking-wider text-sm">សិល្បៈ និងវិស្វកម្មខ្មែរបុរាណ</span>
+                <h2 class="font-moul text-2xl sm:text-4xl text-khmer-gold mt-2 mb-4">ស្ថាបត្យកម្ម និងក្បាច់ចម្លាក់ដ៏វិចិត្រ</h2>
+                <div class="khmer-divider text-khmer-gold"><i class="fa-solid fa-gopuram"></i></div>
+                <p class="max-w-2xl mx-auto text-khmer-stone/80 mt-4 text-sm sm:text-base">
+                    ប្រាសាទអង្គរវត្ត គឺជាតំណាងឱ្យចក្រវាលទាំងមូលតាមគតិលោកធាតុវិទ្យាបុរាណ ដោយមានការគណនាធរណីមាត្រ និងតារាសាស្ត្រយ៉ាងល្អិតល្អន់។
+                </p>
+            </div>
+
+            <!-- 4 Feature Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                <!-- Card 1 -->
+                <div class="bg-khmer-brown/90 border border-khmer-gold/30 rounded-2xl p-6 hover:border-khmer-gold transition-all duration-300 hover:-translate-y-2 shadow-xl group">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-khmer-gold to-khmer-amber flex items-center justify-center text-khmer-dark text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-mountain"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-khmer-gold mb-3">កំពូលទាំង ៥ នៃភ្នំព្រះសុមេរុ</h3>
+                    <p class="text-sm text-khmer-stone/85 leading-relaxed">
+                        ប្រាង្គកណ្តាលទាំង ៥ ដែលមានរាងដូចត្របកផ្កាឈូក តំណាងឱ្យកំពូលភ្នំព្រះសុមេរុ ដែលជាទីលំនៅរបស់ពពួកទេវតា និងជាស្នូលនៃចក្រវាល។ កំពូលកណ្តាលខ្ពស់ជាងគេមានកម្ពស់ ៦៥ ម៉ែត្រ។
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-khmer-brown/90 border border-khmer-gold/30 rounded-2xl p-6 hover:border-khmer-gold transition-all duration-300 hover:-translate-y-2 shadow-xl group">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-khmer-gold to-khmer-amber flex items-center justify-center text-khmer-dark text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-water"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-khmer-gold mb-3">កសិណទឹកព័ទ្ធជុំវិញ</h3>
+                    <p class="text-sm text-khmer-stone/85 leading-relaxed">
+                        កសិណទឹកដ៏ធំល្វឹងល្វើយដែលមានទទឹងប្រមាណ ១៩០ ម៉ែត្រ និងបណ្តោយជុំវិញប្រវែងជាង ៥ គីឡូម៉ែត្រ តំណាងឱ្យមហាសមុទ្រលោកធាតុ និងជួយរក្សាលំនឹងគ្រឹះប្រាសាទ។
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-khmer-brown/90 border border-khmer-gold/30 rounded-2xl p-6 hover:border-khmer-gold transition-all duration-300 hover:-translate-y-2 shadow-xl group">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-khmer-gold to-khmer-amber flex items-center justify-center text-khmer-dark text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-khmer-gold mb-3">ចម្លាក់ទេពអប្សរា</h3>
+                    <p class="text-sm text-khmer-stone/85 leading-relaxed">
+                        មានចម្លាក់ស្រីទេពអប្សរ និងទេវតាជាង ១,៨០០ អង្គ ឆ្លាក់នៅតាមជញ្ជាំង និងសសរប្រាសាទ ដោយមានទម្រង់មុខ សម្លៀកបំពាក់ និងម៉ូតសក់ខុសៗគ្នាទាំងអស់។
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-khmer-brown/90 border border-khmer-gold/30 rounded-2xl p-6 hover:border-khmer-gold transition-all duration-300 hover:-translate-y-2 shadow-xl group">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-khmer-gold to-khmer-amber flex items-center justify-center text-khmer-dark text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-scroll"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-khmer-gold mb-3">ចម្លាក់កូរសមុទ្រទឹកដោះ</h3>
+                    <p class="text-sm text-khmer-stone/85 leading-relaxed">
+                        នៅតាមថែវជាន់ទី១ មានចម្លាក់លៀនរាក់ប្រវែងជាង ៨០០ ម៉ែត្រ រៀបរាប់ពីទេវកថា និងប្រវត្តិសាស្ត្រ ជាពិសេសឈុត «កូរសមុទ្រទឹកដោះ» ដ៏ល្បីល្បាញប្រវែង ៤៩ ម៉ែត្រ។
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. វិចិត្រសាលរូបភាព (Interactive Gallery with Modal) -->
+    <section id="gallery" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+            <span class="text-khmer-amber font-semibold tracking-wider text-sm">ទិដ្ឋភាពដ៏អស្ចារ្យ</span>
+            <h2 class="font-moul text-2xl sm:text-4xl text-khmer-brown mt-2 mb-4">វិចិត្រសាលរូបភាពប្រាសាទអង្គរវត្ត</h2>
+            <div class="khmer-divider text-khmer-gold"><i class="fa-solid fa-camera-retro"></i></div>
+            <p class="text-khmer-dark/80 mt-3 text-sm sm:text-base">សូមចុចលើរូបភាពនីមួយៗ ដើម្បីមើលព័ត៌មានលម្អិត</p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap justify-center gap-3 mb-10">
+            <button onclick="filterGallery('all')" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold bg-khmer-brown text-khmer-gold shadow transition-all" data-filter="all">
+                ទាំងអស់
+            </button>
+            <button onclick="filterGallery('landscape')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-khmer-brown hover:bg-khmer-stone transition-all" data-filter="landscape">
+                ទេសភាព & ថ្ងៃរះ
+            </button>
+            <button onclick="filterGallery('architecture')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-khmer-brown hover:bg-khmer-stone transition-all" data-filter="architecture">
+                កំពូលប្រាសាទ & ថែវ
+            </button>
+            <button onclick="filterGallery('carving')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-khmer-brown hover:bg-khmer-stone transition-all" data-filter="carving">
+                ក្បាច់ចម្លាក់
+            </button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <!-- Gallery items are rendered dynamically by JS for clean data binding to Modal -->
+        </div>
+    </section>
+
+    <!-- 6. គន្លឹះសម្រាប់ភ្ញៀវទេសចរ (Visitor Guide) -->
+    <section id="guide" class="py-20 sm:py-28 bg-khmer-stone/60 border-t border-khmer-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-khmer-amber font-semibold tracking-wider text-sm">ត្រៀមខ្លួនសម្រាប់ដំណើរកម្សាន្ត</span>
+                <h2 class="font-moul text-2xl sm:text-4xl text-khmer-brown mt-2 mb-4">ព័ត៌មាន និងគន្លឹះសម្រាប់ភ្ញៀវទេសចរ</h2>
+                <div class="khmer-divider text-khmer-gold"><i class="fa-solid fa-compass"></i></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Guide 1: Opening Hours -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg border-t-4 border-khmer-gold">
+                    <div class="flex items-center space-x-4 mb-6">
+                        <div class="w-12 h-12 rounded-full bg-khmer-gold/20 text-khmer-amber flex items-center justify-center text-xl">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-khmer-brown">ម៉ោងបើក-បិទទស្សនា</h3>
+                    </div>
+                    <ul class="space-y-3 text-sm sm:text-base text-khmer-dark/85">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-khmer-amber mt-1.5"></i>
+                            <span><strong>បរិវេណប្រាសាទទូទៅ៖</strong> បើកចាប់ពីម៉ោង ៥:០០ ព្រឹក ដល់ ៥:៣០ ល្ងាច ជារៀងរាល់ថ្ងៃ។</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-khmer-amber mt-1.5"></i>
+                            <span><strong>ជាន់បាកាន (កំពូលកណ្តាល)៖</strong> បើកពីម៉ោង ៧:៣០ ព្រឹក ដល់ ៥:០០ ល្ងាច (កំណត់ចំនួនភ្ញៀវឡើងក្នុងពេលតែមួយ)។</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-ticket text-khmer-amber mt-1.5"></i>
+                            <span><strong>សំបុត្រចូលទស្សនា៖</strong> ពលរដ្ឋខ្មែរចូលទស្សនាដោយឥតគិតថ្លៃ។ ភ្ញៀវបរទេសអាចទិញសំបុត្រនៅគ្រឹះស្ថានអង្គរ។</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Guide 2: Dress Code -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg border-t-4 border-khmer-amber">
+                    <div class="flex items-center space-x-4 mb-6">
+                        <div class="w-12 h-12 rounded-full bg-khmer-amber/20 text-khmer-amber flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-shirt"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-khmer-brown">ក្រមប្រតិបត្តិ និងការស្លៀកពាក់</h3>
+                    </div>
+                    <ul class="space-y-3 text-sm sm:text-base text-khmer-dark/85">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-info text-khmer-amber mt-1.5"></i>
+                            <span><strong>សម្លៀកបំពាក់សមរម្យ៖</strong> អង្គរវត្តជាទីសក្ការៈបូជា សូមស្លៀកពាក់បិទបាំងស្មា និងខោ ឬសំពត់វែងត្រឹមជង្គង់ចុះក្រោម (ជាពិសេសពេលឡើងជាន់បាកាន)។</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-shoe-prints text-khmer-amber mt-1.5"></i>
+                            <span><strong>ស្បែកជើង៖</strong> គួរពាក់ស្បែកជើងរាបស្មើ ឬស្បែកជើងកីឡា ដែលងាយស្រួលដើរលើថ្ម និងឡើងកាំជណ្តើរខ្ពស់ៗ។</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-hand-holding-heart text-khmer-amber mt-1.5"></i>
+                            <span><strong>ការថែរក្សា៖</strong> ហាមប៉ះពាល់ផ្ទាំងចម្លាក់ និងសូមរក្សាអនាម័យ បរិស្ថានស្អាតជានិច្ច។</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Guide 3: Best Time to Visit -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg border-t-4 border-khmer-accent">
+                    <div class="flex items-center space-x-4 mb-6">
+                        <div class="w-12 h-12 rounded-full bg-khmer-accent/20 text-khmer-accent flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-sun"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-khmer-brown">ពេលវេលាល្អបំផុត</h3>
+                    </div>
+                    <ul class="space-y-3 text-sm sm:text-base text-khmer-dark/85">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-cloud-sun text-khmer-accent mt-1.5"></i>
+                            <span><strong>ពេលថ្ងៃរះ (៥:៣០ - ៦:៣០ ព្រឹក)៖</strong> ទស្សនាព្រះអាទិត្យរះពីក្រោយកំពូលប្រាសាទទាំង ៥ ឆ្លុះនឹងផ្ទៃទឹកស្រះខាងមុខ ដ៏ស្រស់ត្រកាលបំផុត។</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-calendar-days text-khmer-accent mt-1.5"></i>
+                            <span><strong>រដូវកាលល្អ៖</strong> ចាប់ពីខែវិច្ឆិកា ដល់ខែកុម្ភៈ អាកាសធាតុត្រជាក់ស្រួល មិនសូវមានភ្លៀង។</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-star text-khmer-accent mt-1.5"></i>
+                            <span><strong>ព្រឹត្តិការណ៍ពិសេស៖</strong> បាតុភូតព្រះអាទិត្យរះចំកំពូលកណ្តាល (សមរាត្រី) កើតឡើងនៅខែមីនា និងខែកញ្ញា។</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. បាតកថា (Footer) -->
+    <footer class="bg-khmer-dark text-khmer-sandstone border-t-2 border-khmer-gold/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center md:text-left">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center justify-center md:justify-start space-x-3 mb-3">
+                        <i class="fa-solid fa-gopuram text-2xl text-khmer-gold"></i>
+                        <span class="font-moul text-xl text-khmer-gold">ប្រាសាទអង្គរវត្ត</span>
+                    </div>
+                    <p class="text-sm text-khmer-stone/70 max-w-sm mx-auto md:mx-0">
+                        ចូលរួមថែរក្សា និងលើកស្ទួយវប្បធម៌ អរិយធម៌ និងមរតកដូនតាខ្មែរឱ្យគង់វង្សជារៀងរហូត។
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="flex flex-wrap justify-center gap-6 text-sm">
+                    <a href="#home" class="hover:text-khmer-gold transition-colors">ទំព័រដើម</a>
+                    <a href="#history" class="hover:text-khmer-gold transition-colors">ប្រវត្តិសាស្ត្រ</a>
+                    <a href="#architecture" class="hover:text-khmer-gold transition-colors">ស្ថាបត្យកម្ម</a>
+                    <a href="#gallery" class="hover:text-khmer-gold transition-colors">វិចិត្រសាល</a>
+                    <a href="#guide" class="hover:text-khmer-gold transition-colors">ព័ត៌មានទេសចរណ៍</a>
+                </div>
+
+                <!-- Back to Top -->
+                <div class="flex justify-center md:justify-end">
+                    <a href="#home" class="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full bg-khmer-brown border border-khmer-gold/40 text-khmer-gold hover:bg-khmer-gold hover:text-khmer-dark transition-all text-sm font-medium">
+                        <span>ត្រឡប់ទៅខាងលើ</span>
+                        <i class="fa-solid fa-arrow-up"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="border-t border-khmer-gold/20 mt-8 pt-6 text-center text-xs text-khmer-stone/60">
+                <p>&copy; ២០២៦ គេហទំព័រអប់រំ និងទេសចរណ៍អំពីប្រាសាទអង្គរវត្ត • រចនាឡើងដោយក្តីស្រឡាញ់ចំពោះវប្បធម៌ខ្មែរ។</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal សម្រាប់មើលព័ត៌មានលម្អិតនៃរូបភាព (Image Detail Modal) -->
+    <div id="image-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-khmer-dark/90 backdrop-blur-sm transition-opacity" role="dialog" aria-modal="true">
+        <div class="bg-khmer-sandstone text-khmer-dark rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl border-2 border-khmer-gold transform transition-all relative">
+            <!-- Close Button -->
+            <button onclick="closeModal()" aria-label="បិទផ្ទាំងព័ត៌មាន" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-khmer-dark/80 text-khmer-gold hover:bg-khmer-gold hover:text-khmer-dark flex items-center justify-center transition-colors shadow-lg">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <div class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Modal Image -->
+                <div class="bg-khmer-dark h-64 md:h-auto">
+                    <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                </div>
+                <!-- Modal Details -->
+                <div class="p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <span id="modal-category" class="inline-block px-3 py-1 rounded-full bg-khmer-gold/20 text-khmer-amber text-xs font-bold mb-3"></span>
+                        <h3 id="modal-title" class="font-moul text-xl sm:text-2xl text-khmer-brown mb-4"></h3>
+                        <p id="modal-desc" class="text-sm sm:text-base text-khmer-dark/90 leading-relaxed mb-6"></p>
+                    </div>
+                    <div class="pt-4 border-t border-khmer-stone flex items-center justify-between text-xs text-khmer-brown/80">
+                        <span><i class="fa-solid fa-location-dot text-khmer-amber mr-1"></i> ឧទ្យានអង្គរ ខេត្តសៀមរាប</span>
+                        <button onclick="closeModal()" class="px-4 py-2 rounded-lg bg-khmer-brown text-khmer-gold font-semibold hover:bg-khmer-dark transition-colors">
+                            បិទវិញ
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript សម្រាប់មុខងារអន្តរកម្ម -->
+    <script>
+        // 1. ទិន្នន័យរូបភាពសម្រាប់វិចិត្រសាល (Gallery Data)
+        const galleryItems = [
+            {
+                id: 1,
+                title: "ទិដ្ឋភាពថ្ងៃរះនៅអង្គរវត្ត",
+                category: "landscape",
+                categoryLabel: "ទេសភាព & ថ្ងៃរះ",
+                image: "https://images.unsplash.com/photo-1540611025311-01df3cef54b5?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x600/2D2218/D4AF37?text=ថ្ងៃរះនៅអង្គរវត្ត",
+                description: "ទិដ្ឋភាពព្រះអាទិត្យរះនាពេលព្រឹកព្រលឹម បញ្ចេញពន្លឺពណ៌មាសក្រហមឆ្អិនឆ្អៅពីក្រោយកំពូលប្រាសាទអង្គរវត្តទាំង ៥ និងឆ្លុះស្រមោលយ៉ាងស្រស់ស្អាតនៅលើផ្ទៃទឹកស្រះខាងមុខប្រាសាទ។ នេះជាពេលវេលាដ៏ពេញនិយមបំផុតសម្រាប់ភ្ញៀវទេសចរមកពីជុំវិញពិភពលោក។"
+            },
+            {
+                id: 2,
+                title: "កំពូលប្រាង្គកណ្តាលទាំងប្រាំ",
+                category: "architecture",
+                categoryLabel: "កំពូលប្រាសាទ & ថែវ",
+                image: "https://images.unsplash.com/photo-1565060169194-19fabf63012c?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x600/2D2218/D4AF37?text=កំពូលប្រាង្គកណ្តាល",
+                description: "កំពូលប្រាសាទទាំង ៥ នៅជាន់បាកាន ត្រូវបានរចនាឡើងយ៉ាងប្រណីតដូចត្របកផ្កាឈូក ដែលតំណាងឱ្យកំពូលភ្នំព្រះសុមេរុ ជាស្នូលនៃចក្រវាលតាមគតិព្រហ្មញ្ញសាសនា និងព្រះពុទ្ធសាសនា។"
+            },
+            {
+                id: 3,
+                title: "ចម្លាក់ទេពអប្សរាដ៏ល្វត់ល្វន់",
+                category: "carving",
+                categoryLabel: "ក្បាច់ចម្លាក់",
+                image: "https://images.unsplash.com/photo-1600275669439-14e40452d20b?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x600/2D2218/D4AF37?text=ចម្លាក់ទេពអប្សរា",
+                description: "ចម្លាក់ទេពអប្សរាត្រូវបានឆ្លាក់យ៉ាងផ្ចិតផ្ចង់នៅលើថ្មភក់ បង្ហាញពីស្នាមញញឹមដ៏ស្រទន់ គ្រឿងអលង្ការ ម្កុដ និងក្បាច់រាំដ៏ល្វត់ល្វន់ ដែលជាមរតកសិល្បៈរបាំព្រះរាជទ្រព្យខ្មែរ។"
+            },
+            {
+                id: 4,
+                title: "ថែវចម្លាក់ និងសសរថ្មភក់",
+                category: "architecture",
+                categoryLabel: "កំពូលប្រាសាទ & ថែវ",
+                image: "https://images.unsplash.com/photo-1580834341580-8c17a3a630ca?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x600/2D2218/D4AF37?text=ថែវចម្លាក់អង្គរវត្ត",
+                description: "ថែវវែងអន្លាយដែលទ្រដោយជួរសសរថ្មភក់យ៉ាងរឹងមាំ មានតួនាទីការពារផ្ទាំងចម្លាក់ប្រវត្តិសាស្ត្រពីទឹកភ្លៀង និងពន្លឺថ្ងៃ និងបង្កើតបានជាពន្លឺស្រមោលដ៏មានមន្តស្នេហ៍។"
+            },
+            {
+                id: 5,
+                title: "ស្ពានហាល និងកសិណទឹក",
+                category: "landscape",
+                categoryLabel: "ទេសភាព & ថ្ងៃរះ",
+                image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x600/2D2218/D4AF37?text=ស្ពានហាលអង្គរវត្ត",
+                description: "ផ្លូវដើរក្រាលថ្មភក់ឆ្លងកាត់កសិណទឹកដ៏ធំនៅទិសខាងលិច ដែលមានបង្កាន់ដៃនាគក្បាលប្រាំពីរយ៉ាងអស្ចារ្យ ប្រៀបបាននឹងស្ពានតភ្ជាប់ពីឋានមនុស្សទៅកាន់ឋានទេវតា។"
+            },
+            {
+                id: 6,
+                title: "ចម្លាក់លៀនរាក់លើជញ្ជាំងប្រាសាទ",
+                category: "carving",
+                categoryLabel: "ក្បាច់ចម្លាក់",
+                image: "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=800&q=80",
+                fallback: "https://placehold.co/800x600/2D2218/D4AF37?text=ចម្លាក់លៀនរាក់",
+                description: "ផ្ទាំងចម្លាក់លៀនរាក់រៀបរាប់ពីរឿងរ៉ាវក្នុងគម្ពីរមហាភារតៈ រឿងរាមកេរ្តិ៍ ក្បួនទ័ពព្រះបាទសូរ្យវរ្ម័នទី២ និងឈុតកូរសមុទ្រទឹកដោះ ដែលបង្ហាញពីទេពកោសល្យកំពូលរបស់បុព្វបុរសខ្មែរ។"
+            }
+        ];
+
+        // 2. បង្ហាញរូបភាពក្នុងវិចិត្រសាល (Render Gallery)
+        const galleryGrid = document.getElementById('gallery-grid');
+
+        function renderGallery(filter = 'all') {
+            galleryGrid.innerHTML = '';
+            const filtered = filter === 'all' 
+                ? galleryItems 
+                : galleryItems.filter(item => item.category === filter);
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'group relative rounded-2xl overflow-hidden bg-khmer-brown shadow-lg cursor-pointer border border-khmer-gold/20 hover:border-khmer-gold transition-all duration-300';
+                card.onclick = () => openModal(item);
+
+                card.innerHTML = `
+                    <div class="aspect-w-4 aspect-h-3 h-72 overflow-hidden">
+                        <img src="${item.image}" 
+                             onerror="this.onerror=null; this.src='${item.fallback}';"
+                             alt="${item.title}" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-khmer-dark via-khmer-dark/30 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 text-khmer-sandstone">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-khmer-gold/90 text-khmer-dark text-xs font-bold mb-2">
+                            ${item.categoryLabel}
+                        </span>
+                        <h3 class="font-bold text-lg sm:text-xl text-white group-hover:text-khmer-gold transition-colors">
+                            ${item.title}
+                        </h3>
+                        <p class="text-xs text-khmer-stone/80 mt-2 flex items-center gap-1">
+                            <i class="fa-solid fa-magnifying-glass-plus text-khmer-gold"></i>
+                            <span>ចុចដើម្បីមើលព័ត៌មានលម្អិត</span>
+                        </p>
+                    </div>
+                `;
+                galleryGrid.appendChild(card);
+            });
+        }
+
+        // 3. មុខងារច្រោះរូបភាពតាមប្រភេទ (Filter Gallery)
+        function filterGallery(category) {
+            // Update active button style
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.remove('bg-white', 'text-khmer-brown');
+                    btn.classList.add('bg-khmer-brown', 'text-khmer-gold', 'shadow');
+                } else {
+                    btn.classList.remove('bg-khmer-brown', 'text-khmer-gold', 'shadow');
+                    btn.classList.add('bg-white', 'text-khmer-brown');
+                }
+            });
+            renderGallery(category);
+        }
+
+        // 4. មុខងារបើក និងបិទ Modal
+        const modal = document.getElementById('image-modal');
+        const modalImg = document.getElementById('modal-img');
+        const modalTitle = document.getElementById('modal-title');
+        const modalCategory = document.getElementById('modal-category');
+        const modalDesc = document.getElementById('modal-desc');
+
+        function openModal(item) {
+            modalImg.src = item.image;
+            modalImg.onerror = function() {
+                this.onerror = null;
+                this.src = item.fallback;
+            };
+            modalImg.alt = item.title;
+            modalTitle.textContent = item.title;
+            modalCategory.textContent = item.categoryLabel;
+            modalDesc.textContent = item.description;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal when clicking outside the card
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        // 5. មុខងារបើក-បិទម៉ឺនុយលើទូរស័ព្ទ (Mobile Menu Toggle)
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // Initialize Gallery on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderGallery('all');
+        });
+    </script>
+</body>
+</html>
